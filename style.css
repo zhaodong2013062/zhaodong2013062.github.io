@@ -1,0 +1,577 @@
+/* Mass Effect Codex-Inspired Stylesheet */
+/* Color Palette:
+   - Primary Background: #0d0d0f
+   - Panel Background: rgba(23, 22, 20, 0.85)
+   - Cyan Accent: #0eb9fe
+   - Orange Accent: #ff6600
+   - Text: #e8e8e8
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+/* ==================== BASE RESET ==================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #e8e8e8;
+  background-color: #0d0d0f;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ==================== SCANLINE OVERLAY ==================== */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1000;
+  background: repeating-linear-gradient(
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.15) 2px,
+    rgba(0, 0, 0, 0.15) 4px
+  );
+}
+
+/* Travelling scanline animation */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(14, 185, 254, 0.15),
+    transparent
+  );
+  animation: scanline-travel 8s linear infinite;
+  pointer-events: none;
+  z-index: 1001;
+}
+
+@keyframes scanline-travel {
+  0% { top: 0; }
+  100% { top: 100vh; }
+}
+
+/* ==================== LAYOUT ==================== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.site-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+/* ==================== NAVIGATION ==================== */
+.nav-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid rgba(14, 185, 254, 0.3);
+  margin-bottom: 2rem;
+}
+
+.nav-logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0eb9fe;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-shadow: 0 0 10px rgba(14, 185, 254, 0.5);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #87a7db;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 0.5rem 0;
+  position: relative;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #0eb9fe;
+  box-shadow: 0 0 10px #0eb9fe;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #0eb9fe;
+  text-shadow: 0 0 10px rgba(14, 185, 254, 0.5);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* ==================== CODEX PANELS ==================== */
+.codex-panel {
+  background: rgba(23, 22, 20, 0.85);
+  border: 1px solid #0eb9fe;
+  box-shadow:
+    0 0 5px rgba(14, 185, 254, 0.3),
+    0 0 15px rgba(14, 185, 254, 0.1),
+    inset 0 0 30px rgba(14, 185, 254, 0.05);
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.codex-panel::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 20px;
+  width: 100px;
+  height: 3px;
+  background: #0eb9fe;
+  box-shadow: 0 0 10px #0eb9fe;
+}
+
+.codex-panel--orange {
+  border-color: #ff6600;
+  box-shadow:
+    0 0 5px rgba(255, 102, 0, 0.3),
+    0 0 15px rgba(255, 102, 0, 0.1),
+    inset 0 0 30px rgba(255, 102, 0, 0.05);
+}
+
+.codex-panel--orange::before {
+  background: #ff6600;
+  box-shadow: 0 0 10px #ff6600;
+}
+
+/* ==================== TYPOGRAPHY ==================== */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+}
+
+h1 {
+  font-size: 2.5rem;
+  color: #0eb9fe;
+  text-shadow: 0 0 20px rgba(14, 185, 254, 0.5);
+}
+
+h2 {
+  font-size: 1.75rem;
+  color: #ff6600;
+  text-shadow: 0 0 15px rgba(255, 102, 0, 0.4);
+}
+
+h3 {
+  font-size: 1.25rem;
+  color: #0eb9fe;
+}
+
+p {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+a {
+  color: #0eb9fe;
+  text-decoration: none;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+a:hover {
+  color: #ff6600;
+  text-shadow: 0 0 10px rgba(255, 102, 0, 0.5);
+}
+
+/* ==================== CODEX ENTRY LIST ==================== */
+.codex-list {
+  list-style: none;
+}
+
+.codex-list li {
+  padding: 0.75rem 1rem;
+  border-left: 2px solid transparent;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.codex-list li:hover {
+  background: rgba(14, 185, 254, 0.1);
+  border-left-color: #0eb9fe;
+}
+
+.codex-list li.active {
+  background: rgba(14, 185, 254, 0.15);
+  border-left-color: #ff6600;
+}
+
+/* ==================== PROFILE SECTION ==================== */
+.profile-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.profile-image {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 3px solid #0eb9fe;
+  box-shadow:
+    0 0 20px rgba(14, 185, 254, 0.5),
+    0 0 40px rgba(14, 185, 254, 0.2);
+  margin-bottom: 2rem;
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 20px rgba(14, 185, 254, 0.5),
+      0 0 40px rgba(14, 185, 254, 0.2);
+  }
+  50% {
+    box-shadow:
+      0 0 30px rgba(14, 185, 254, 0.7),
+      0 0 60px rgba(14, 185, 254, 0.3);
+  }
+}
+
+.profile-title {
+  margin-bottom: 0.5rem;
+}
+
+.profile-subtitle {
+  font-family: 'Share Tech Mono', monospace;
+  color: #87a7db;
+  font-size: 1rem;
+  margin-bottom: 2rem;
+}
+
+.profile-location {
+  font-family: 'Share Tech Mono', monospace;
+  color: #ff6600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+/* ==================== TWO COLUMN LAYOUT ==================== */
+.codex-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.codex-sidebar {
+  position: sticky;
+  top: 2rem;
+  height: fit-content;
+}
+
+.codex-content {
+  min-height: 60vh;
+}
+
+/* ==================== CAREER TIMELINE ==================== */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    #0eb9fe,
+    #ff6600
+  );
+  box-shadow: 0 0 10px rgba(14, 185, 254, 0.5);
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 2rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -2rem;
+  top: 0.5rem;
+  width: 12px;
+  height: 12px;
+  background: #0d0d0f;
+  border: 2px solid #0eb9fe;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #0eb9fe;
+}
+
+.timeline-item.current::before {
+  background: #ff6600;
+  border-color: #ff6600;
+  box-shadow: 0 0 15px #ff6600;
+}
+
+.timeline-date {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.85rem;
+  color: #ff6600;
+  margin-bottom: 0.25rem;
+}
+
+.timeline-company {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.1rem;
+  color: #0eb9fe;
+  margin-bottom: 0.25rem;
+}
+
+.timeline-role {
+  color: #87a7db;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.timeline-description {
+  color: #a0a0a0;
+  font-size: 0.9rem;
+}
+
+/* ==================== BUTTONS ==================== */
+.btn {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid #0eb9fe;
+  background: transparent;
+  color: #0eb9fe;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(14, 185, 254, 0.2),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.btn:hover {
+  background: rgba(14, 185, 254, 0.1);
+  box-shadow: 0 0 20px rgba(14, 185, 254, 0.3);
+  text-shadow: 0 0 10px rgba(14, 185, 254, 0.5);
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn--orange {
+  border-color: #ff6600;
+  color: #ff6600;
+}
+
+.btn--orange:hover {
+  background: rgba(255, 102, 0, 0.1);
+  box-shadow: 0 0 20px rgba(255, 102, 0, 0.3);
+  text-shadow: 0 0 10px rgba(255, 102, 0, 0.5);
+}
+
+/* ==================== DATA DISPLAY ==================== */
+.data-field {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(14, 185, 254, 0.2);
+}
+
+.data-label {
+  font-family: 'Share Tech Mono', monospace;
+  color: #87a7db;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.data-value {
+  color: #e8e8e8;
+}
+
+/* ==================== FOOTER ==================== */
+.site-footer {
+  margin-top: auto;
+  padding: 1.5rem 2rem;
+  border-top: 1px solid rgba(14, 185, 254, 0.3);
+  text-align: center;
+}
+
+.site-footer p {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.8rem;
+  color: #538898;
+  margin: 0;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+  .codex-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .codex-sidebar {
+    position: static;
+  }
+
+  .nav-header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .nav-links {
+    gap: 1rem;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  .profile-image {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+/* ==================== FLICKER ANIMATION ==================== */
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.8; }
+  94% { opacity: 1; }
+  97% { opacity: 0.9; }
+  98% { opacity: 1; }
+}
+
+.flicker {
+  animation: flicker 4s infinite;
+}
+
+/* ==================== HEXAGON DECORATION ==================== */
+.hex-decoration {
+  width: 30px;
+  height: 17px;
+  background: #0eb9fe;
+  position: relative;
+  display: inline-block;
+  margin: 0 5px;
+  opacity: 0.5;
+}
+
+.hex-decoration::before,
+.hex-decoration::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+}
+
+.hex-decoration::before {
+  top: -8px;
+  border-bottom: 8px solid #0eb9fe;
+}
+
+.hex-decoration::after {
+  bottom: -8px;
+  border-top: 8px solid #0eb9fe;
+}
+
+/* ==================== CONTACT LINKS ==================== */
+.contact-links {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.contact-link {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.9rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(14, 185, 254, 0.5);
+  transition: all 0.3s ease;
+}
+
+.contact-link:hover {
+  border-color: #ff6600;
+  background: rgba(255, 102, 0, 0.1);
+}
