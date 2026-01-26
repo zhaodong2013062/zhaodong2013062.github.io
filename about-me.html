@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="gatsby">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="About Don Zheng - Background and interests">
+  <meta name="description" content="About Don Zheng - Engineer, Performer, Creator">
   <meta name="author" content="Don Zheng">
   <title>Don Zheng | About</title>
   <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
 </head>
 <body>
   <div class="site-wrapper">
     <header class="nav-header">
-      <a href="index.html" class="nav-logo">DZ-7742</a>
+      <a href="index.html" class="nav-logo">Don Zheng</a>
       <nav>
         <ul class="nav-links">
           <li><a href="index.html">Home</a></li>
@@ -22,88 +23,179 @@
     </header>
 
     <main class="container">
-      <div class="codex-layout">
-        <aside class="codex-sidebar">
-          <div class="codex-panel">
-            <h3>Codex Entries</h3>
-            <ul class="codex-list">
-              <li class="active">Personnel File</li>
-              <li>Education</li>
-              <li>Interests</li>
-              <li>Contact</li>
-            </ul>
+      <div class="card">
+        <h1>About Me</h1>
+        <p class="profile-subtitle">The many facets of Don Zheng</p>
+
+        <div class="geometric-line"><span>&#9670;</span></div>
+
+        <!-- Tabs Navigation -->
+        <div class="tabs">
+          <button class="tab active" data-tab="career">Career</button>
+          <button class="tab" data-tab="performing">Performing Arts</button>
+          <button class="tab" data-tab="cosplay">Cosplay</button>
+          <button class="tab" data-tab="other">Other</button>
+        </div>
+
+        <!-- Tab Contents -->
+        <div id="career" class="tab-content active">
+          <h2>Career & Engineering</h2>
+          <p>
+            [PLACEHOLDER: Brief overview of career journey and passion for autonomous systems.
+            Discuss the path from CMU through Microsoft, Amazon Robotics, Argo AI, to Aurora Innovation.
+            What drives the interest in self-driving technology and robotics.]
+          </p>
+
+          <h3>Current Focus</h3>
+          <p>
+            [PLACEHOLDER: Current work at Aurora Innovation. What aspects of autonomous vehicle
+            development are most exciting. The vision for the future of transportation.]
+          </p>
+
+          <h3>Technical Interests</h3>
+          <p>
+            [PLACEHOLDER: Specific technical areas of interest - perception, planning, simulation,
+            infrastructure. Any side projects or areas of research.]
+          </p>
+
+          <div class="gallery-grid">
+            <div class="gallery-item placeholder-image" style="aspect-ratio: 16/9;">
+              [Work/Tech Photo 1]
+            </div>
+            <div class="gallery-item placeholder-image" style="aspect-ratio: 16/9;">
+              [Work/Tech Photo 2]
+            </div>
           </div>
-        </aside>
+        </div>
 
-        <div class="codex-content">
-          <section class="codex-panel">
-            <h1>Personnel File</h1>
-            <h2>Subject: Zheng, Don</h2>
+        <div id="performing" class="tab-content">
+          <h2>Performing Arts</h2>
+          <p>
+            [PLACEHOLDER: Introduction to performing arts background. Theatre, singing, a cappella
+            with the Treblemakers at CMU. How performance art complements the technical side of life.]
+          </p>
 
-            <p>
-              [PLACEHOLDER: Personal biography and background information will be added here.
-              This section will contain details about personal history, geographic journey,
-              and formative experiences.]
-            </p>
+          <h3>Theatre</h3>
+          <p>
+            [PLACEHOLDER: Theatre experience and memorable productions. Acting style and favorite
+            roles. Any current involvement with theatre groups in Seattle.]
+          </p>
 
-            <p>
-              [PLACEHOLDER: Additional biographical content describing life philosophy,
-              approach to engineering, and professional motivations.]
-            </p>
-          </section>
+          <h3>A Cappella & Music</h3>
+          <p>
+            [PLACEHOLDER: Experience with CMU Treblemakers. Vocal range and style. Classical guitar
+            background. Any current musical pursuits.]
+          </p>
 
-          <section class="codex-panel codex-panel--orange">
-            <h2>Education</h2>
-
-            <p>
-              <strong style="color: #0eb9fe;">Carnegie Mellon University</strong> // 2013 - 2017
-            </p>
-            <p>
-              Dual B.S. in Electrical & Computer Engineering and Robotics<br>
-              M.S. in Electrical & Computer Engineering
-            </p>
-            <p>
-              [PLACEHOLDER: Details about academic focus, research interests,
-              and notable projects during university years.]
-            </p>
-          </section>
-
-          <section class="codex-panel">
-            <h2>Interests & Activities</h2>
-
-            <p>
-              [PLACEHOLDER: Information about hobbies, interests, and extracurricular
-              activities. May include theatre, music, photography, and other pursuits.]
-            </p>
-          </section>
-
-          <section class="codex-panel">
-            <h2>Contact</h2>
-
-            <div class="data-field">
-              <span class="data-label">Email</span>
-              <span class="data-value"><a href="mailto:me@donzheng.com">me@donzheng.com</a></span>
+          <div class="gallery-grid">
+            <div class="gallery-item placeholder-image">
+              [Performance Photo 1]
             </div>
-            <div class="data-field">
-              <span class="data-label">LinkedIn</span>
-              <span class="data-value"><a href="https://www.linkedin.com/in/donzheng/">linkedin.com/in/donzheng</a></span>
+            <div class="gallery-item placeholder-image">
+              [Performance Photo 2]
             </div>
-            <div class="data-field">
-              <span class="data-label">GitHub</span>
-              <span class="data-value"><a href="https://github.com/zhaodong2013062">github.com/zhaodong2013062</a></span>
+            <div class="gallery-item placeholder-image">
+              [Performance Photo 3]
             </div>
-            <div class="data-field">
-              <span class="data-label">Photography</span>
-              <span class="data-value"><a href="https://www.flickr.com/photos/zhaodongz2013062/">Flickr Portfolio</a></span>
+          </div>
+        </div>
+
+        <div id="cosplay" class="tab-content">
+          <h2>Cosplay</h2>
+          <p>
+            [PLACEHOLDER: Introduction to cosplay hobby. What draws you to cosplay - the craftsmanship,
+            the transformation, the community. Favorite genres or series to cosplay from.]
+          </p>
+
+          <h3>Featured Cosplays</h3>
+          <p>
+            [PLACEHOLDER: Highlight some favorite or notable cosplays. Describe the creation process
+            for particularly complex builds. Conventions attended.]
+          </p>
+
+          <h3>Crafting Process</h3>
+          <p>
+            [PLACEHOLDER: Approach to cosplay creation - materials, techniques, how engineering
+            skills translate to prop making. Any tutorials or resources to share.]
+          </p>
+
+          <div class="gallery-grid">
+            <div class="gallery-item placeholder-image">
+              [Cosplay Photo 1]
             </div>
-          </section>
+            <div class="gallery-item placeholder-image">
+              [Cosplay Photo 2]
+            </div>
+            <div class="gallery-item placeholder-image">
+              [Cosplay Photo 3]
+            </div>
+            <div class="gallery-item placeholder-image">
+              [Cosplay Photo 4]
+            </div>
+          </div>
+        </div>
+
+        <div id="other" class="tab-content">
+          <h2>Other Interests</h2>
+
+          <h3>Photography</h3>
+          <p>
+            [PLACEHOLDER: Photography as a creative outlet. Favorite subjects - landscapes, portraits,
+            event photography. Equipment and style. Link to Flickr portfolio.]
+          </p>
+
+          <div class="gallery-grid">
+            <div class="gallery-item placeholder-image">
+              [Photography Sample 1]
+            </div>
+            <div class="gallery-item placeholder-image">
+              [Photography Sample 2]
+            </div>
+          </div>
+
+          <h3>Travel</h3>
+          <p>
+            [PLACEHOLDER: Geographic journey - NYC, Shanghai, Tokyo, Cupertino, Pittsburgh, Seattle.
+            Favorite places visited. Travel photography highlights.]
+          </p>
+
+          <h3>Other Hobbies</h3>
+          <p>
+            [PLACEHOLDER: Any other interests - gaming, reading, cooking, sports, etc.
+            What fills the remaining hours of the day.]
+          </p>
+        </div>
+      </div>
+
+      <!-- Contact Card -->
+      <div class="card card--secondary" style="margin-top: 2rem;">
+        <h2>Get in Touch</h2>
+        <p>Always happy to connect with fellow engineers, performers, and creators.</p>
+        <div class="contact-links" style="justify-content: flex-start;">
+          <a href="mailto:me@donzheng.com" class="btn">Email Me</a>
+          <a href="https://www.linkedin.com/in/donzheng/" class="btn">LinkedIn</a>
         </div>
       </div>
     </main>
 
     <footer class="site-footer">
-      <p>// ALLIANCE DATABASE TERMINAL v2.183 // CLEARANCE: PUBLIC //</p>
+      <p>vibe coded on my phone</p>
     </footer>
   </div>
+
+  <script>
+    // Tab switching functionality
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        // Remove active from all tabs and contents
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+        // Add active to clicked tab and corresponding content
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+      });
+    });
+  </script>
 </body>
 </html>
