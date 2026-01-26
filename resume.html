@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="gatsby">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,11 +7,12 @@
   <meta name="author" content="Don Zheng">
   <title>Don Zheng | Career</title>
   <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
 </head>
 <body>
   <div class="site-wrapper">
     <header class="nav-header">
-      <a href="index.html" class="nav-logo">DZ-7742</a>
+      <a href="index.html" class="nav-logo">Don Zheng</a>
       <nav>
         <ul class="nav-links">
           <li><a href="index.html">Home</a></li>
@@ -22,32 +23,35 @@
     </header>
 
     <main class="container">
-      <div class="codex-layout">
-        <aside class="codex-sidebar">
-          <div class="codex-panel">
-            <h3>Service Record</h3>
-            <ul class="codex-list">
+      <div class="two-column">
+        <aside class="sidebar">
+          <div class="card">
+            <h3>Navigation</h3>
+            <ul class="sidebar-nav">
               <li class="active">Career Timeline</li>
-              <li>Skills Matrix</li>
-              <li>Download Resume</li>
+              <li>Skills</li>
+              <li>Education</li>
             </ul>
           </div>
 
-          <div class="codex-panel codex-panel--orange" style="margin-top: 1rem;">
+          <div class="card card--secondary" style="margin-top: 1.5rem;">
             <h3>Resume PDF</h3>
-            <p style="font-size: 0.9rem; margin-bottom: 1rem;">
+            <p style="font-size: 0.95rem; margin-bottom: 1rem;">
               Download the full resume document.
             </p>
-            <a href="docs/resume.pdf" class="btn btn--orange" style="display: block; text-align: center;">
+            <a href="docs/resume.pdf" class="btn btn--filled" style="display: block; text-align: center;">
               Download PDF
             </a>
           </div>
         </aside>
 
-        <div class="codex-content">
-          <section class="codex-panel">
-            <h1>Service Record</h1>
-            <h2>Career Timeline</h2>
+        <div class="main-content">
+          <section class="card">
+            <h1>Career</h1>
+
+            <div class="geometric-line"><span>&#9670;</span></div>
+
+            <h2>Timeline</h2>
 
             <div class="timeline">
               <div class="timeline-item current">
@@ -92,8 +96,8 @@
             </div>
           </section>
 
-          <section class="codex-panel codex-panel--orange">
-            <h2>Skills Matrix</h2>
+          <section class="card card--secondary">
+            <h2>Skills</h2>
 
             <div class="data-field">
               <span class="data-label">Languages</span>
@@ -113,14 +117,14 @@
             </div>
           </section>
 
-          <section class="codex-panel">
+          <section class="card">
             <h2>Education</h2>
 
             <div class="timeline">
               <div class="timeline-item">
                 <div class="timeline-date">2013 - 2017</div>
                 <div class="timeline-company">Carnegie Mellon University</div>
-                <div class="timeline-role">B.S. ECE & Robotics // M.S. ECE</div>
+                <div class="timeline-role">B.S. ECE & Robotics | M.S. ECE</div>
                 <div class="timeline-description">
                   Dual bachelor's degree in Electrical & Computer Engineering and Robotics,
                   combined with a Master's degree in ECE. Focus on computer vision,
@@ -134,7 +138,7 @@
     </main>
 
     <footer class="site-footer">
-      <p>// ALLIANCE DATABASE TERMINAL v2.183 // CLEARANCE: PUBLIC //</p>
+      <p>vibe coded on my phone</p>
     </footer>
   </div>
 </body>
